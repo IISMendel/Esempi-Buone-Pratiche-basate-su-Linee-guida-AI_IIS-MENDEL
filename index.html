@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esempi di Buone Pratiche — Regolamento IA · IIS Gregorio Mendel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-dark:#1b5e20;
+    --green-primary:#2e7d32;
+    --green-light:#4caf50;
+    --grey-bg:#f5f5f5;
+    --text-dark:#1a1a1a;
+    --white:#ffffff;
+    --card-bg:#eef3ee;
+    --card-border:#d7e6d8;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Public Sans', -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--text-dark);
+    background:var(--white);
+    line-height:1.55;
+  }
+
+  a{color:var(--green-primary);}
+
+  /* ---------- Letterhead ---------- */
+  .letterhead{
+    background:var(--green-dark);
+    color:var(--white);
+    padding:14px 24px;
+    font-size:0.78rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .letterhead .crest{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .crest-mark{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--green-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);
+    font-weight:700;
+    color:var(--green-dark);
+    font-size:.95rem;
+    flex-shrink:0;
+  }
+  .letterhead .meta{opacity:.88;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(27,94,32,0.04), rgba(27,94,32,0));
+    padding:56px 24px 40px;
+    border-bottom:1px solid #e4e4e4;
+  }
+  .hero-inner{max-width:900px;margin:0 auto;}
+  .eyebrow{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--green-primary);
+    font-weight:700;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:2px;
+    background:var(--green-light);
+    display:inline-block;
+  }
+  h1{
+    font-family:var(--serif);
+    font-size:clamp(2rem, 4.2vw, 2.9rem);
+    font-weight:700;
+    color:var(--green-dark);
+    margin:0 0 10px;
+    line-height:1.12;
+  }
+  .subtitle{
+    font-size:1.08rem;
+    color:#3a3a3a;
+    max-width:640px;
+    margin:0 0 22px;
+  }
+  .hero-tag{
+    font-style:italic;
+    color:var(--green-primary);
+    font-size:.95rem;
+  }
+
+  .note-box{
+    margin-top:28px;
+    background:var(--grey-bg);
+    border-left:4px solid var(--green-primary);
+    padding:18px 22px;
+    border-radius:2px;
+    font-size:.93rem;
+    color:#333;
+  }
+  .note-box strong{color:var(--green-dark);}
+  .note-box p{margin:0 0 8px;}
+  .note-box p:last-child{margin-bottom:0;}
+
+  /* ---------- Nav ---------- */
+  .toc-nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--white);
+    border-bottom:1px solid #e4e4e4;
+    padding:0 24px;
+  }
+  .toc-inner{
+    max-width:900px;
+    margin:0 auto;
+    display:flex;
+    gap:4px;
+    overflow-x:auto;
+    padding:10px 0;
+  }
+  .toc-inner a{
+    text-decoration:none;
+    color:var(--text-dark);
+    font-size:.85rem;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:20px;
+    white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  .toc-inner a:hover{background:var(--card-bg); color:var(--green-dark);}
+  .toc-inner a.active{background:var(--green-primary); color:var(--white);}
+
+  /* ---------- Sections ---------- */
+  main{max-width:900px;margin:0 auto;padding:8px 24px 60px;}
+
+  .capo{
+    padding-top:52px;
+    scroll-margin-top:64px;
+  }
+  .capo-header{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    border-bottom:2px solid var(--green-dark);
+    padding-bottom:10px;
+    margin-bottom:8px;
+  }
+  .capo-num{
+    font-family:var(--serif);
+    font-weight:700;
+    color:var(--white);
+    background:var(--green-dark);
+    padding:3px 12px;
+    border-radius:3px;
+    font-size:.85rem;
+    letter-spacing:.04em;
+  }
+  .capo-title{
+    font-family:var(--serif);
+    font-size:1.5rem;
+    color:var(--green-dark);
+    font-weight:700;
+    margin:0;
+  }
+  .capo-intro{
+    color:#444;
+    font-size:.96rem;
+    margin:14px 0 28px;
+    max-width:70ch;
+  }
+  .capo-intro code, .capo-intro .art-inline{
+    color:var(--green-primary);
+    font-weight:700;
+  }
+
+  /* ---------- Article cards ---------- */
+  .article-card{
+    border:1px solid var(--card-border);
+    border-radius:6px;
+    margin-bottom:20px;
+    overflow:hidden;
+    background:var(--white);
+  }
+  .article-card summary{
+    list-style:none;
+    cursor:pointer;
+    padding:16px 20px;
+    background:var(--card-bg);
+    display:flex;
+    align-items:center;
+    gap:14px;
+    position:relative;
+  }
+  .article-card summary::-webkit-details-marker{display:none;}
+  .art-badge{
+    font-family:var(--serif);
+    font-weight:700;
+    background:var(--green-primary);
+    color:var(--white);
+    padding:4px 11px;
+    border-radius:3px;
+    font-size:.82rem;
+    flex-shrink:0;
+    letter-spacing:.03em;
+  }
+  .summary-text{flex:1;}
+  .summary-text .art-title{
+    font-weight:700;
+    color:var(--green-dark);
+    font-size:1.02rem;
+    display:block;
+  }
+  .summary-text .art-count{
+    font-size:.8rem;
+    color:#5a5a5a;
+    font-weight:500;
+  }
+  .chevron{
+    width:20px;height:20px;
+    flex-shrink:0;
+    color:var(--green-dark);
+    transition:transform .2s ease;
+  }
+  details[open] .chevron{transform:rotate(180deg);}
+
+  .card-body{padding:18px 22px 22px;}
+  .ref-line{
+    font-size:.88rem;
+    font-style:italic;
+    color:#555;
+    background:var(--grey-bg);
+    border-left:3px solid var(--green-light);
+    padding:10px 14px;
+    margin:0 0 16px;
+    border-radius:2px;
+  }
+  .ref-line b{
+    font-style:normal;
+    color:var(--green-dark);
+  }
+  .practice-label{
+    font-weight:700;
+    font-size:.9rem;
+    color:var(--text-dark);
+    margin:0 0 10px;
+  }
+  ol.practice-list{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    counter-reset:practice;
+    display:grid;
+    gap:10px;
+  }
+  ol.practice-list li{
+    counter-increment:practice;
+    position:relative;
+    padding-left:34px;
+    font-size:.92rem;
+    color:#2a2a2a;
+  }
+  ol.practice-list li::before{
+    content:counter(practice);
+    position:absolute;
+    left:0;top:0;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--white);
+    border:1.5px solid var(--green-primary);
+    color:var(--green-primary);
+    font-weight:700;
+    font-size:.72rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .closing-note{
+    margin-top:40px;
+    font-style:italic;
+    color:#555;
+    font-size:.92rem;
+    border-top:1px solid #e4e4e4;
+    padding-top:20px;
+  }
+
+  footer{
+    background:var(--grey-bg);
+    padding:26px 24px;
+    text-align:center;
+    font-size:.8rem;
+    color:#555;
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    .toc-nav{display:none;}
+    .letterhead{background:var(--white) !important; color:var(--green-dark) !important; border-bottom:2px solid var(--green-dark);}
+    .crest-mark{background:var(--white); border:1.5px solid var(--green-dark); color:var(--green-dark);}
+    details{border:1px solid #ccc;}
+    summary{background:var(--white) !important;}
+    .art-badge{background:var(--white) !important; color:var(--green-dark) !important; border:1px solid var(--green-dark);}
+    .chevron{display:none;}
+    details:not([open]) .card-body{display:block !important;}
+    body{font-size:.92rem;}
+  }
+
+  @media (max-width:600px){
+    .hero{padding:40px 18px 28px;}
+    main{padding:8px 18px 50px;}
+    .letterhead{font-size:.72rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="letterhead">
+  <div class="crest">
+    <span class="crest-mark">M</span>
+    IIS "Gregorio Mendel" · Villa Cortese (MI)
+  </div>
+  <div class="meta">C.M. MIIS08300X · www.agrariomendel.edu.it</div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Documento di accompagnamento</p>
+    <h1>Esempi di Buone Pratiche</h1>
+    <p class="subtitle">Per l'applicazione del Regolamento per l'uso dell'Intelligenza Artificiale — Anno Scolastico 2025/2026</p>
+    <p class="hero-tag">70 esempi operativi, 10 per ciascuno dei 7 articoli richiamati dal Regolamento</p>
+
+    <div class="note-box">
+      <p><strong>Nota di redazione.</strong> Questo documento raccoglie esempi concreti di buone pratiche, richiesti da alcuni colleghi in occasione del Collegio Docenti del 30 giugno 2026, in cui è stato presentato il "Regolamento per l'uso dell'Intelligenza Artificiale" (Versione 1.0, A.S. 2025/2026).</p>
+      <p>Non modifica né sostituisce il testo del Regolamento, che resta l'unico documento normativo approvato dagli organi collegiali. Ogni scheda richiama esplicitamente l'articolo e il comma del Regolamento a cui si riferisce, per un utilizzo parallelo e di supporto nella pratica quotidiana.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="toc-nav">
+  <div class="toc-inner" id="tocInner">
+    <a href="#docenti">Personale docente</a>
+    <a href="#studenti">Studenti</a>
+    <a href="#ata">ATA e Dirigenza</a>
+    <a href="#formazione">Formazione</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ================= CAPO II — DOCENTI ================= -->
+  <section class="capo" id="docenti">
+    <div class="capo-header">
+      <span class="capo-num">CAPO II</span>
+      <h2 class="capo-title">Personale docente</h2>
+    </div>
+    <p class="capo-intro">Le buone pratiche di questa sezione si collegano agli <span class="art-inline">articoli 4, 5 e 6</span> del Regolamento, dedicati all'uso dell'IA nell'attività didattica, agli obblighi dei docenti e agli strumenti autorizzati.</p>
+
+    <details class="article-card" open>
+      <summary>
+        <span class="art-badge">ART. 4</span>
+        <span class="summary-text">
+          <span class="art-title">Uso dell'IA nell'attività didattica</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> l'IA può essere utilizzata per personalizzare i percorsi di apprendimento, predisporre materiali didattici ed esercizi, e supportare l'inclusione di studenti con BES, DSA e disabilità (Art. 4, comma 2).</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Versioni parallele DSA-adattate delle verifiche: stessa struttura della prova, linguaggio semplificato e supporti visivi generati con IA, sempre validate dal docente prima della somministrazione.</li>
+          <li>Materiali di ascolto per la lingua straniera: trascrizioni e audio predisposti con strumenti IA, utilizzati come base per esercizi di listening comprehension.</li>
+          <li>Simulazioni e casi studio in ambito agrario (es. gestione di un'azienda agricola, ciclo colturale) generati con IA e usati come traccia di discussione critica in classe, non come risposta preconfezionata.</li>
+          <li>Pagine di raccordo tra realtà scolastiche diverse (es. confronto tra sistemi produttivi agricoli di paesi diversi nell'ambito di scambi internazionali), prodotte con supporto IA e validate dai docenti co-titolari prima della pubblicazione.</li>
+          <li>Bozze di rubriche di valutazione generate con IA e poi discusse e approvate in sede di dipartimento disciplinare, mantenendo la titolarità della decisione in capo ai docenti.</li>
+          <li>Mappe concettuali e schemi generati con IA per introdurre argomenti complessi (es. cicli biogeochimici, genetica) prima della lezione frontale, come organizzatore anticipato.</li>
+          <li>Esercizi in formato INVALSI generati con IA per l'allenamento periodico degli studenti, sempre calibrati e validati dal docente sulla base del livello reale della classe.</li>
+          <li>Brainstorming assistito da IA per la progettazione di Unità di Apprendimento interdisciplinari, poi rifinite collegialmente dal team docenti coinvolto.</li>
+          <li>Quiz interattivi e giochi didattici di ripasso (es. vero/falso, abbinamenti) su argomenti di indirizzo agrario, generati con IA e verificati nei contenuti dal docente.</li>
+          <li>Schemi e immagini esplicative (es. anatomia vegetale, funzionamento di macchinari agricoli) generati con IA per supportare studenti con difficoltà di lettura del testo scritto.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="article-card">
+      <summary>
+        <span class="art-badge">ART. 5</span>
+        <span class="summary-text">
+          <span class="art-title">Obblighi e responsabilità dei docenti</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> i docenti devono utilizzare l'IA in modo trasparente, dichiarare esplicitamente l'utilizzo di strumenti di IA nei materiali condivisi e promuovere pensiero critico e AI literacy negli studenti.</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Etichetta IA standard da apporre in calce ai materiali didattici generati o assistiti da IA (es. "Materiale predisposto con il supporto di strumenti di IA, verificato dal docente"), per assolvere all'obbligo di dichiarazione esplicita.</li>
+          <li>Registro d'uso semplice e condiviso (es. foglio di calcolo di dipartimento) in cui ogni docente annota strumento utilizzato, finalità e data: utile per la trasparenza interna e come traccia in caso di verifica del DPO.</li>
+          <li>Attività didattica di confronto critico: gli studenti producono prima un elaborato senza IA, poi lo confrontano con un output IA sullo stesso tema, discutendone insieme al docente le differenze.</li>
+          <li>Libreria comune di dipartimento con prompt e output IA già testati e verificati, condivisa tra colleghi per evitare di ripartire da zero e uniformare la qualità dei materiali.</li>
+          <li>Dichiarazione d'uso dell'IA inserita nel frontespizio o in calce ai materiali pubblicati sul sito della scuola o sulle pagine GitHub Pages dell'Istituto.</li>
+          <li>Doppio controllo tra docenti (autore + collega di dipartimento) sui contenuti generati con IA prima della condivisione con l'intera classe, per i materiali più delicati (es. griglie di valutazione).</li>
+          <li>Momento di debriefing con la classe dopo l'uso di uno strumento IA, per discutere insieme eventuali errori o "allucinazioni" riscontrate nell'output.</li>
+          <li>Aggiornamento periodico in sede di dipartimento sulle nuove funzionalità e sui rischi emergenti degli strumenti IA effettivamente in uso.</li>
+          <li>Verifica sistematica delle fonti citate da un output IA prima di inserirle in un materiale didattico destinato agli studenti.</li>
+          <li>Prompt standard documentato e condiviso con la classe a inizio percorso, così che l'uso dell'IA in quella disciplina risulti uniforme, trasparente e tracciabile.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="article-card">
+      <summary>
+        <span class="art-badge">ART. 6</span>
+        <span class="summary-text">
+          <span class="art-title">Strumenti di IA autorizzati e strumenti esterni</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> il Dirigente Scolastico garantisce che sul sito istituzionale sia pubblicato un elenco aggiornato degli strumenti di IA approvati, con relativa scheda descrittiva (Art. 6, comma 3).</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Pagina dedicata sul sito istituzionale (agrariomendel.edu.it), curata dall'Animatore Digitale, con una scheda per ogni strumento approvato: nome, fornitore, finalità d'uso, livello di rischio, misure di mitigazione adottate — aggiornata a ogni nuova autorizzazione del Dirigente.</li>
+          <li>Modulo di richiesta semplice al Dirigente Scolastico per sperimentare un nuovo strumento IA, con tempi di risposta definiti e chiari.</li>
+          <li>Scheda di valutazione rapida rischio/beneficio da compilare da parte del docente proponente, come base di discussione per il Gruppo di Lavoro per l'Innovazione Digitale.</li>
+          <li>Versione scaricabile (PDF) dell'elenco degli strumenti autorizzati, consultabile anche offline dai docenti con connettività limitata.</li>
+          <li>Revisione annuale dell'elenco degli strumenti, in occasione del rinnovo dei contratti istituzionali (Google Workspace, Microsoft 365).</li>
+          <li>Etichetta "rischio limitato" o "rischio minimo" ben visibile accanto a ogni strumento nella scheda pubblicata, per orientare rapidamente la scelta dei docenti.</li>
+          <li>Procedura semplificata per gli strumenti già valutati da altre scuole della rete territoriale, con condivisione delle DPIA già effettuate.</li>
+          <li>Canale dedicato (mail o modulo online) per segnalare strumenti non autorizzati individuati in uso, a fini di regolarizzazione o rimozione.</li>
+          <li>Fase pilota con una sola classe o un solo docente prima di estendere un nuovo strumento a tutto l'Istituto.</li>
+          <li>Guida rapida di una pagina per ogni strumento autorizzato, con istruzioni d'uso conformi al Regolamento, distribuita anche al personale neoassunto.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= CAPO III — STUDENTI ================= -->
+  <section class="capo" id="studenti">
+    <div class="capo-header">
+      <span class="capo-num">CAPO III</span>
+      <h2 class="capo-title">Studenti</h2>
+    </div>
+    <p class="capo-intro">Le buone pratiche di questa sezione si collegano agli <span class="art-inline">articoli 7 e 8</span> del Regolamento, dedicati all'utilizzo dell'IA a fini didattici e alla dichiarazione d'uso da parte degli studenti.</p>
+
+    <details class="article-card" open>
+      <summary>
+        <span class="art-badge">ART. 7</span>
+        <span class="summary-text">
+          <span class="art-title">Utilizzo dell'IA a fini didattici</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> l'IA può supportare gli studenti in ricerca e selezione critica delle fonti, supporto linguistico e feedback sul proprio processo di apprendimento (Art. 7, comma 2).</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Attività guidata di ricerca e selezione delle fonti: gli studenti usano l'IA per individuare fonti su un tema, poi le confrontano e ne valutano criticamente l'attendibilità con il docente.</li>
+          <li>Uso dell'IA come supporto linguistico (traduzione, semplificazione di testi) in preparazione a prove scritte in lingua straniera, sempre con revisione finale autonoma dello studente.</li>
+          <li>Costruzione guidata di mappe concettuali e riassunti con l'IA, confrontati poi con gli appunti personali per verificarne completezza e correttezza.</li>
+          <li>Simulazioni di colloquio orale (es. in preparazione alla Maturità) con l'IA come interlocutore per esercitarsi, su indicazione e con il monitoraggio del docente.</li>
+          <li>Esercizi di recupero autonomo del debito formativo, generati dall'IA su indicazione del docente di materia e poi corretti insieme.</li>
+          <li>Supporto linguistico temporaneo per studenti stranieri o neo-arrivati, come aiuto all'apprendimento dell'italiano, senza sostituire il lavoro in classe.</li>
+          <li>Feedback su una bozza di elaborato scritto prima della consegna, per individuare aree di miglioramento che lo studente rivede poi autonomamente.</li>
+          <li>Flashcard di ripasso (vocaboli, definizioni tecniche di indirizzo agrario) generate con IA per lo studio individuale.</li>
+          <li>Punto di partenza per approfondimenti personali in vista di PCTO o orientamento universitario, da sviluppare poi con ricerche più ampie e verificate.</li>
+          <li>Supporto nella pianificazione dello studio (es. calendario di ripasso) per studenti con difficoltà organizzative, sotto la supervisione del docente o del tutor.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="article-card">
+      <summary>
+        <span class="art-badge">ART. 8</span>
+        <span class="summary-text">
+          <span class="art-title">Plagio, originalità e dichiarazione d'uso</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> gli studenti devono dichiarare esplicitamente l'uso dell'IA nei lavori prodotti; la scuola promuove modalità di verifica orientate al processo e all'autenticità (Art. 8, commi 1 e 4).</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Nota d'uso IA da allegare ai lavori scritti: strumento utilizzato, fase di impiego (ricerca / stesura / revisione) e stima del contributo autonomo dello studente — modello condiviso da tutti i dipartimenti.</li>
+          <li>Valutazione per checkpoint (bozza → revisione → versione finale) anziché sulla sola consegna finale, per rendere tracciabile il processo di lavoro ed evidenziare eventuali usi impropri dell'IA.</li>
+          <li>Colloqui orali di verifica su elaborati scritti anche prodotti con il supporto dell'IA, per accertare la reale comprensione dei contenuti da parte dello studente.</li>
+          <li>Griglia di valutazione che attribuisce un peso specifico al processo (dichiarazione d'uso, bozze intermedie) e non solo al prodotto finale.</li>
+          <li>Patto formativo firmato a inizio anno tra classe e docente su cosa si intende, in quella disciplina, per uso corretto e uso scorretto dell'IA.</li>
+          <li>Presentazione orale del proprio percorso di lavoro, incluse le fasi di utilizzo dell'IA, come parte della valutazione di progetti o elaborati complessi.</li>
+          <li>Esempi commentati in classe di uso corretto e uso scorretto dell'IA, a partire da casi reali e anonimizzati discussi collegialmente.</li>
+          <li>Diario di bordo del progetto, in cui lo studente annota quando e come ha utilizzato strumenti IA nel corso di un lavoro pluri-settimanale.</li>
+          <li>Momento di autovalutazione guidata in cui lo studente riflette sul proprio reale contributo rispetto a quello dell'IA nell'elaborato consegnato.</li>
+          <li>Sessione di correzione tra pari (peer review) in cui i compagni individuano insieme le parti di un testo che sembrano generate dall'IA e ne discutono con l'autore, in un'ottica formativa e non punitiva.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= CAPO IV — ATA E DIRIGENZA ================= -->
+  <section class="capo" id="ata">
+    <div class="capo-header">
+      <span class="capo-num">CAPO IV</span>
+      <h2 class="capo-title">Personale ATA e Dirigenza</h2>
+    </div>
+    <p class="capo-intro">Le buone pratiche di questa sezione si collegano all'<span class="art-inline">articolo 10</span> del Regolamento, dedicato all'uso dell'IA per la gestione amministrativa.</p>
+
+    <details class="article-card" open>
+      <summary>
+        <span class="art-badge">ART. 10</span>
+        <span class="summary-text">
+          <span class="art-title">Uso dell'IA per la gestione amministrativa</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> l'IA può essere impiegata per automatizzare comunicazioni standard e supportare la dirigenza nel monitoraggio dei documenti programmatici (RAV, PTOF, PdM), sempre con supervisione umana (Art. 10, comma 1).</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Bozze di circolari ricorrenti (es. convocazioni scrutini, comunicazioni standard) predisposte con IA e sempre riviste e approvate dalla segreteria/dirigenza prima dell'invio.</li>
+          <li>Monitoraggio incrociato delle scadenze nei documenti programmatici (RAV, PTOF, PdM) con supporto IA, mantenendo in capo al Dirigente ogni decisione finale.</li>
+          <li>Calendari di scrutini ed esami costruiti con supporto IA per individuare in modo rapido i conflitti di disponibilità dei docenti, con validazione finale della dirigenza.</li>
+          <li>Bozze di risposta a richieste ricorrenti dell'utenza (genitori, studenti) predisposte con IA e sempre validate dal personale di segreteria prima dell'invio.</li>
+          <li>Supporto IA nella catalogazione e ricerca rapida di documenti d'archivio, mantenendo l'accesso e la gestione sotto il controllo del personale ATA.</li>
+          <li>Riepiloghi automatici di verbali di riunione (es. tramite trascrizione e sintesi), poi rivisti e integrati dal segretario verbalizzante.</li>
+          <li>Supporto nella compilazione di report periodici (es. monitoraggio PNSD/PNRR) con dati aggregati elaborati da IA, sempre verificati dalla dirigenza.</li>
+          <li>Assistenza nella preparazione di presentazioni per il Consiglio di Istituto o il Collegio Docenti, con contenuti e grafica assistiti da IA e revisionati dal Dirigente.</li>
+          <li>Check-list automatizzata delle scadenze amministrative (es. adempimenti privacy, sicurezza) generata con IA e integrata nel sistema di gestione documentale.</li>
+          <li>Supporto nella redazione di bandi e avvisi standard (es. selezione personale, fornitori), sempre con validazione giuridico-amministrativa finale.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= CAPO VII — FORMAZIONE ================= -->
+  <section class="capo" id="formazione">
+    <div class="capo-header">
+      <span class="capo-num">CAPO VII</span>
+      <h2 class="capo-title">Formazione e comunicazione</h2>
+    </div>
+    <p class="capo-intro">Le buone pratiche di questa sezione si collegano all'<span class="art-inline">articolo 15</span> del Regolamento, dedicato alla formazione del personale, all'alfabetizzazione degli studenti e alla comunicazione alle famiglie.</p>
+
+    <details class="article-card" open>
+      <summary>
+        <span class="art-badge">ART. 15</span>
+        <span class="summary-text">
+          <span class="art-title">Formazione, informazione e comunicazione</span>
+          <span class="art-count">10 esempi di buona pratica</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="card-body">
+        <p class="ref-line"><b>Riferimento nel Regolamento:</b> l'Istituto promuove percorsi di formazione obbligatoria per docenti e ATA e percorsi di alfabetizzazione all'IA per gli studenti nel curricolo di Educazione Civica (Art. 15, commi 2 e 3).</p>
+        <p class="practice-label">Esempi di buona pratica proposti:</p>
+        <ol class="practice-list">
+          <li>Format "IA in 30 minuti": una breve sessione formativa per dipartimento disciplinare, con un caso pratico calato sulla materia specifica (es. IA per la lingua inglese, IA per le scienze agrarie).</li>
+          <li>Decalogo studenti sull'uso responsabile dell'IA, costruito in modo partecipato nelle ore di Educazione Civica e poi confrontato con quanto previsto dal Regolamento.</li>
+          <li>Incontro informativo per le famiglie a inizio anno scolastico, con presentazione degli strumenti di IA adottati e dell'elenco pubblicato sul sito istituzionale.</li>
+          <li>Repository condiviso (es. cartella Drive) con casi d'uso IA testati e approvati, organizzati per disciplina e consultabile da tutto il personale.</li>
+          <li>Webinar interno registrato su un tema specifico (es. "IA e valutazione", "IA e inclusione"), fruibile in autonomia dai docenti nei tempi disponibili.</li>
+          <li>Percorso di alfabetizzazione IA per le classi del biennio, incentrato sul riconoscimento dei contenuti generati e sulla verifica delle fonti.</li>
+          <li>Percorso avanzato per le classi del triennio, orientato all'uso critico dell'IA in vista di PCTO, Maturità e scelte post-diploma.</li>
+          <li>Sportello di supporto, in presenza o online, tenuto dall'Animatore Digitale per rispondere ai dubbi pratici dei docenti sull'uso quotidiano dell'IA.</li>
+          <li>Questionario periodico e anonimo rivolto a docenti e studenti sull'uso dell'IA, i cui risultati alimentano la relazione annuale del Gruppo di Lavoro.</li>
+          <li>Modulo formativo breve rivolto alle famiglie, ad esempio durante i consigli di classe aperti, su rischi e opportunità dell'IA per i propri figli.</li>
+        </ol>
+      </div>
+    </details>
+
+    <p class="closing-note">Documento predisposto come base di discussione per il Collegio dei Docenti; le pratiche qui raccolte potranno essere recepite, integrate o modificate secondo le indicazioni del Gruppo di Lavoro per l'Innovazione Digitale (Art. 13 del Regolamento).</p>
+  </section>
+
+</main>
+
+<footer>
+  IIS Gregorio Mendel · Via Ferrazzi 15 – 20035 Villa Cortese (MI) · C.M. MIIS08300X · www.agrariomendel.edu.it<br>
+  Documento di accompagnamento al Regolamento per l'uso dell'Intelligenza Artificiale — Versione 1.0, A.S. 2025/2026
+</footer>
+
+<script>
+  // Highlight active section in the sticky nav while scrolling
+  const sections = document.querySelectorAll('.capo');
+  const links = document.querySelectorAll('.toc-inner a');
+  const setActive = () => {
+    let current = sections[0]?.id;
+    const offset = 80;
+    sections.forEach(sec => {
+      if (sec.getBoundingClientRect().top - offset <= 0) current = sec.id;
+    });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  };
+  window.addEventListener('scroll', setActive, { passive:true });
+  setActive();
+</script>
+
+</body>
+</html>
